@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MeshForge 3D — Multi-Agent Coding Orchestrator &amp; AST Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <div class="brand">
+        <div class="logo-3d" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+            <line x1="12" y1="22" x2="12" y2="12"/><line x1="22" y1="8.5" x2="12" y2="12"/><line x1="2" y1="8.5" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <h1>MeshForge 3D</h1>
+          <p>Interactive 3D Multi-Agent Coding Orchestrator, Parallel DAG Scheduler &amp; AST Reviewer</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="pill"><span class="dot" id="rtDot"></span><span id="rtLabel">Detecting runtime...</span></span>
+        <span class="pill">5 Coordinated Coding Agents · Kahn DAG · AST</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">3D Multi-Agent Execution Topology</h2>
+            <p class="hint">Drag to rotate in 3D · Watch parallel agent waves &amp; live telemetry streams</p>
+          </div>
+          <span class="badge b-pass" id="verdictPill">READY</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="meshCanvas"></canvas>
+          <div class="canvas-hud">
+            <span class="hud-chip" id="waveHud">3 Parallel Waves · 1.76x Speedup</span>
+            <span class="hud-chip">Drag to Orbit 3D Mesh</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Source Code Under Multi-Agent Review</h2>
+            <p class="hint">Paste any Python module or pick a realistic PR preset</p>
+          </div>
+          <button class="btn btn-primary" id="runBtn" type="button">Run 5-Agent Swarm</button>
+        </div>
+        <div class="presets">
+          <button class="chip active" data-preset="vuln" type="button">Vulnerable Payment PR</button>
+          <button class="chip" data-preset="shell" type="button">Unsafe Shell &amp; Complexity</button>
+          <button class="chip" data-preset="clean" type="button">Clean Production PR</button>
+        </div>
+        <textarea id="codeInput" spellcheck="false" aria-label="Python source code to inspect"></textarea>
+      </div>
+    </section>
+
+    <section class="metrics-row">
+      <div class="metric-3d"><div class="m-label">Consensus Verdict</div><div class="m-val" id="mVerdict">--</div></div>
+      <div class="metric-3d"><div class="m-label">Code Health Score</div><div class="m-val" id="mScore">--</div></div>
+      <div class="metric-3d"><div class="m-label">DAG Parallel Speedup</div><div class="m-val" id="mSpeedup">--</div></div>
+      <div class="metric-3d"><div class="m-label">Findings Caught</div><div class="m-val" id="mIssues">--</div></div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Multi-Agent Consensus &amp; Findings</h2>
+          <span class="hint">Parallel wave outputs from all 5 specialized agents</span>
+        </div>
+        <div id="agentFeed" style="margin-bottom:14px;"></div>
+        <div id="issuesList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">TestAgent — Auto-Synthesized Unit Tests</h2>
+          <span class="hint">Generated directly from discovered function AST signatures</span>
+        </div>
+        <pre class="code-out" id="testsOut"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
